@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Bingo dos Verbos PRO - Competição</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}h1 { color: #00ffd5; }
+
+.container { display: flex; justify-content: space-around; flex-wrap: wrap; }
+
+.bingo { display: grid; grid-template-columns: repeat(5, 90px); gap: 10px; }
+
+.casa { width: 90px; height: 90px; background: #111; border: 2px solid #00ffd5; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+
+.casa:hover { background: #00ffd5; color: black; }
+
+.frases { width: 300px; text-align: left; }
+
+.frase { background: #111; margin: 5px; padding: 10px; border-left: 4px solid #00ffd5; }
+
+button { margin-top: 15px; padding: 10px 20px; background: #00ffd5; border: none; cursor: pointer; }
+
+.painel { margin-top: 20px; }
+
+</style>
+</head>
+<body><h1>🏆 Bingo dos Verbos - Modo Competição</h1>
+<p>Acertou o tipo de verbo? Marca no bingo e ganha pontos!</p><div class="painel">
+    <p>🎯 Frase atual: <b id="fraseAtual">Clique em sortear</b></p>
+    <p>🔥 Pontos: <b id="pontos">0</b> | ⚡ Streak: <b id="streak">0</b></p>
+</div><div class="container">
+    <div class="bingo" id="bingo"></div><div class="frases" id="frases"></div>
+
+</div><button onclick="sortearFrase()">🎲 Sortear Frase</button>
+
+<script>
+const frases = [
+    {texto: "João caiu", tipo: "VI"},
+    {texto: "Maria comeu bolo", tipo: "VTD"},
+    {texto: "Pedro gosta de música", tipo: "VTI"},
+    {texto: "Ana está feliz", tipo: "VL"},
+    {texto: "Carlos deu um presente à amiga", tipo: "VTDI"},
+    {texto: "Lucas correu", tipo: "VI"},
+    {texto: "Ela ama chocolate", tipo: "VTD"},
+    {texto: "Ele precisa de ajuda", tipo: "VTI"},
+    {texto: "O céu parece azul", tipo: "VL"},
+    {texto: "João entregou o livro ao professor", tipo: "VTDI"}
+];
+
+let fraseAtual = null;
+let pontos = 0;
+let streak = 0;
+
+const bingo = document.getElementById("bingo");
+const frasesDiv = document.getElementById("frases");
+const fraseTexto = document.getElementById("fraseAtual");
+
+const tipos = ["VTD","VTI","VI","VL","VTDI"];
+
+// Criar bingo
+for (let i = 0; i < 25; i++) {
+    let casa = document.createElement("div");
+    casa.className = "casa";
+    casa.innerText = tipos[Math.floor(Math.random()*tipos.length)];
+
+    casa.onclick = () => {
+        if (!fraseAtual) return;
+
+        if (casa.innerText === fraseAtual.tipo) {
+            pontos += 10 + (streak * 2);
+            streak++;
+            casa.style.background = "#00ffd5";
+            casa.style.color = "black";
+            alert("✅ Acertou!");
+        } else {
+            streak = 0;
+            pontos -= 5;
+            alert("❌ Errou!");
+        }
+
+        atualizarPainel();
+    }
+
+    bingo.appendChild(casa);
+}
+
+function atualizarPainel() {
+    document.getElementById("pontos").innerText = pontos;
+    document.getElementById("streak").innerText = streak;
+}
+
+// Mostrar frases
+function renderFrases() {
+    frasesDiv.innerHTML = "";
+    frases.forEach(f => {
+        let div = document.createElement("div");
+        div.className = "frase";
+        div.innerHTML = `${f.texto} <br><b>Tipo:</b> ${f.tipo}`;
+        frasesDiv.appendChild(div);
+    });
+}
+
+// Sortear frase
+function sortearFrase() {
+    fraseAtual = frases[Math.floor(Math.random()*frases.length)];
+    fraseTexto.innerText = fraseAtual.texto;
+}
+
+renderFrases();
+</script></body>
+                                          </html>
